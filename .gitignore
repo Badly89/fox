@@ -1,0 +1,9 @@
+/frontend/.env.production
+/frontend/node_modules/
+__pycache__/
+/frontend/.env.development
+/backend/.env
+/backend/.env.production
+.env.production
+/backend/venv/
+scripts/

@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    container_name: ditable-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env.production
+    ports:
+      - "8002:8002"
+    networks:
+      - ditable-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build: ./frontend
+    container_name: ditable-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "4444:80"
+    networks:
+      - ditable-network
+
+networks:
+  ditable-network:
+    driver: bridge

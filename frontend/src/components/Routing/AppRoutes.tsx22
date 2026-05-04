@@ -1,0 +1,15 @@
+import React from "react";
+import { Routes, Route } from "react-router-dom";
+import { Dashboard } from "@pages/Dashboard";
+import { TablesPage } from "@pages/TablesPage";
+import { RelationsPage } from "@pages/RelationsPage";
+import { SearchPage } from "@pages/SearchPage";
+
+export const AppRoutes: React.FC = () => (
+  <Routes>
+    <Route path="/" element={<Dashboard />} />
+    <Route path="/tables" element={<TablesPage />} />
+    <Route path="/relations" element={<RelationsPage />} />
+    <Route path="/search" element={<SearchPage />} />
+  </Routes>
+);
